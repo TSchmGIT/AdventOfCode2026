@@ -1,0 +1,68 @@
+# AGENTS.md
+
+Guidance for AI coding agents working in this repository.
+
+## What this is
+
+Advent of Code 2026 solutions in C# (.NET 11). Puzzles come from
+<https://adventofcode.com/2026>; each day has two parts, and part 2 only becomes
+visible on the website after part 1 has been submitted with a correct answer.
+
+## Layout
+
+| Path | Purpose |
+| --- | --- |
+| `DayXX/` | One self-contained console project per day (`Day01`, `Day02`, ...) |
+| `DayXX/input/sample.txt` | The puzzle's example input (committed) |
+| `DayXX/input/puzzle.txt` | Real input, fetched via AoCFetch (gitignored) |
+| `tools/AoCFetch/` | Downloads puzzle inputs using the user's session cookie |
+| `new-day.ps1` | Creates a new day from the Day01 template and adds it to the solution |
+| `AdventOfCode2026.slnx` | Solution file (new XML `.slnx` format, not classic `.sln`) |
+| `Directory.Build.props` | Shared MSBuild settings: `net11.0`, nullable, implicit usings |
+
+## Commands
+
+```powershell
+dotnet build                                          # build everything (must stay warning-free)
+dotnet run --project Day01                             # solve day 1 with the real input
+dotnet run --project Day01 -- --sample                 # solve day 1 with the example input
+dotnet run --project tools/AoCFetch -- 1               # fetch day 1 input
+dotnet run --project tools/AoCFetch -- --all           # fetch every released day
+./new-day.ps1 2                                        # scaffold Day02 from the template
+```
+
+App arguments must come after `--` (`dotnet run --project X -- <args>`); anything
+after `--` is passed to the app, not to `dotnet run`.
+
+## Conventions
+
+- **Days are independent.** No cross-project references between `DayXX` projects —
+  each day must stay copyable via `new-day.ps1`. Shared code belongs in
+  `Directory.Build.props` or a tool, not in day-to-day imports.
+- **Day shape:** `Program.cs` has `public static Part1(string[] lines)` and
+  `Part2(string[] lines)` plus a `ReadInput` helper; `Main` prints both results.
+  Keep that shape when editing days so `new-day.ps1` copies keep working.
+- **New days:** always use `./new-day.ps1 N` (it renames, fixes namespaces/comments,
+  and runs `dotnet sln add`). Don't hand-copy folders or edit the `.slnx` manually.
+- **Do not set `TargetFramework` per project** — it comes from `Directory.Build.props`.
+- **Commits:** conventional commit style (`feat:`, `fix:`, `docs:`, `chore:`), one
+  logical change per commit.
+
+## Hard rules
+
+- **Never commit secrets or inputs.** `.aoc-session` (the AoC session cookie) and
+  `**/input/puzzle.txt` are gitignored for a reason. Do not force-add them, and do
+  not print cookie contents in logs or output.
+- **Be polite to adventofcode.com.** AoCFetch already delays 750 ms between requests;
+  don't add retry loops or parallel fetches. Fetching makes real network requests —
+  only run it when the user asks or when solving a day requires it.
+- **Don't invent part 2.** The part 2 puzzle text is hidden until part 1 is submitted.
+  If part 2 is needed, ask the user to paste the puzzle text or the expected result.
+  The part 1 text is public and can be fetched from the day's page.
+
+## Verifying changes
+
+- `dotnet build` must succeed with 0 warnings and 0 errors.
+- Validate a day against its sample input: the puzzle page states the expected sample
+  result (e.g. Day 1 → `186276`); run with `-- --sample` and compare.
+- There is no test project yet — running the day against `sample.txt` is the check.
