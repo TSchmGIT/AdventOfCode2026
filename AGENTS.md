@@ -51,6 +51,10 @@ after `--` is passed to the app, not to `dotnet run`.
 
 ## Hard rules
 
+- **The user solves the puzzles.** Do not implement puzzle logic, and do not fetch
+  puzzle descriptions to derive answers — that is the user's part of the fun.
+  Agents stay in the scaffolding/tools/infrastructure lane unless the user explicitly
+  asks for help with a specific puzzle.
 - **Never commit secrets or inputs.** `.aoc-session` (the AoC session cookie) and
   `**/input/puzzle.txt` are gitignored for a reason. Do not force-add them, and do
   not print cookie contents in logs or output.
@@ -65,5 +69,5 @@ after `--` is passed to the app, not to `dotnet run`.
 
 - `dotnet build` must succeed with 0 warnings and 0 errors.
 - Validate a day against its sample input: the puzzle page states the expected sample
-  result (e.g. Day 1 → `186276`); run with `-- --sample` and compare.
+  result; run with `-- --sample` and compare.
 - There is no test project yet — running the day against `sample.txt` is the check.
