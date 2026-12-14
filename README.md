@@ -6,7 +6,8 @@ Solutions for [Advent of Code 2026](https://adventofcode.com/2026) in C# (.NET 1
 
 | Path | Purpose |
 | --- | --- |
-| `Day01/`, `Day02/`, ... | One self-contained console project per day |
+| `Day01/`, `Day02/`, ... | One thin console project per day — you only write `Part1`/`Part2` |
+| `AoC.Core/` | Shared runner: input reading + result output for every day |
 | `DayXX/input/sample.txt` | The puzzle's example input (committed) |
 | `DayXX/input/puzzle.txt` | Your real input (fetched, gitignored) |
 | `tools/AoCFetch/` | Downloads puzzle inputs using your session cookie |

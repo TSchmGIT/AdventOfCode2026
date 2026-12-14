@@ -12,10 +12,11 @@ visible on the website after part 1 has been submitted with a correct answer.
 
 | Path | Purpose |
 | --- | --- |
-| `DayXX/` | One self-contained console project per day (`Day01`, `Day02`, ...) |
+| `DayXX/` | One thin console project per day (`Day01`, `Day02`, ...) — you only write `Part1`/`Part2` |
 | `DayXX/input/sample.txt` | The puzzle's example input (committed) |
 | `DayXX/input/puzzle.txt` | Real input, fetched via AoCFetch (gitignored) |
 | `DayXX/Properties/launchSettings.json` | Visual Studio debug profiles (real input + `(sample)` variant) |
+| `AoC.Core/` | Shared day runner: input reading + result output; every day references it |
 | `tools/AoCFetch/` | Downloads puzzle inputs using the user's session cookie |
 | `new-day.ps1` | Creates a new day from the Day01 template and adds it to the solution |
 | `AdventOfCode2026.slnx` | Solution file (new XML `.slnx` format, not classic `.sln`) |
@@ -38,11 +39,13 @@ after `--` is passed to the app, not to `dotnet run`.
 ## Conventions
 
 - **Days are independent.** No cross-project references between `DayXX` projects —
-  each day must stay copyable via `new-day.ps1`. Shared code belongs in
-  `Directory.Build.props` or a tool, not in day-to-day imports.
-- **Day shape:** `Program.cs` has `public static Part1(string[] lines)` and
-  `Part2(string[] lines)` plus a `ReadInput` helper; `Main` prints both results.
-  Keep that shape when editing days so `new-day.ps1` copies keep working.
+  each day must stay copyable via `new-day.ps1`. Every day references the shared
+  `AoC.Core` library (`../AoC.Core/AoC.Core.csproj`, a relative path that survives
+  copies); all input reading and output lives there, never in a day.
+- **Day shape:** `Program.cs` is a thin stub — a one-line `Main` calling
+  `Runner.Run(args, Part1, Part2)` plus `public static Part1(string input)` /
+  `Part2(string input)`, where `input` is the raw file contents with trailing
+  newlines trimmed. Keep that shape so `new-day.ps1` copies keep working.
 - **New days:** always use `./new-day.ps1 N` (it renames, fixes namespaces/comments,
   and runs `dotnet sln add`). Don't hand-copy folders or edit the `.slnx` manually.
 - **Do not set `TargetFramework` per project** — it comes from `Directory.Build.props`.
@@ -51,10 +54,10 @@ after `--` is passed to the app, not to `dotnet run`.
 
 ## Hard rules
 
-- **The user solves the puzzles.** Do not implement puzzle logic, and do not fetch
-  puzzle descriptions to derive answers — that is the user's part of the fun.
-  Agents stay in the scaffolding/tools/infrastructure lane unless the user explicitly
-  asks for help with a specific puzzle.
+- **Never solve the puzzles.** Do not implement puzzle logic and do not fetch or read
+  puzzle descriptions to derive answers — not even partially, and not when asked.
+  The user solves every puzzle, always. The agent's lane is the minimal scaffold
+  around it: input reading, runners, tooling, build hygiene.
 - **Never commit secrets or inputs.** `.aoc-session` (the AoC session cookie) and
   `**/input/puzzle.txt` are gitignored for a reason. Do not force-add them, and do
   not print cookie contents in logs or output.
