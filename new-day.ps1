@@ -37,7 +37,7 @@ Rename-Item (Join-Path $name 'Day01.csproj') ($name + '.csproj')
 Get-ChildItem $name -Recurse -File | ForEach-Object {
     $content = Get-Content $_.FullName -Raw
     $content = $content -replace 'Day01', $name
-    $content = $content -replace 'Day 1: Dusty Shed', ('Day {0}: <title>' -f $Day)
+    $content = $content -replace 'Day 1: <title>', ('Day {0}: <title>' -f $Day)
     $content = $content -replace '2026/day/1\b', ('2026/day/{0}' -f $Day)
     Set-Content -Path $_.FullName -Value $content -NoNewline
 }
