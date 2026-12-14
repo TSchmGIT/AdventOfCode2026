@@ -15,6 +15,7 @@ visible on the website after part 1 has been submitted with a correct answer.
 | `DayXX/` | One self-contained console project per day (`Day01`, `Day02`, ...) |
 | `DayXX/input/sample.txt` | The puzzle's example input (committed) |
 | `DayXX/input/puzzle.txt` | Real input, fetched via AoCFetch (gitignored) |
+| `DayXX/Properties/launchSettings.json` | Visual Studio debug profiles (real input + `(sample)` variant) |
 | `tools/AoCFetch/` | Downloads puzzle inputs using the user's session cookie |
 | `new-day.ps1` | Creates a new day from the Day01 template and adds it to the solution |
 | `AdventOfCode2026.slnx` | Solution file (new XML `.slnx` format, not classic `.sln`) |
