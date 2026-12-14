@@ -1,0 +1,15 @@
+# Build output
+bin/
+obj/
+
+# IDE / user files
+.vs/
+.idea/
+*.user
+
+# AoC session cookie — never commit this!
+.aoc-session
+
+# Fetched puzzle inputs (re-fetch anytime with tools/AoCFetch;
+# remove this line if you would rather commit your inputs)
+**/input/puzzle.txt

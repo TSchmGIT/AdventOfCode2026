@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>AdventOfCode.Year2026.Day01</RootNamespace>
+  </PropertyGroup>
+
+</Project>
