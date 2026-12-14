@@ -5,4 +5,8 @@
     <RootNamespace>AdventOfCode.Year2026.Day01</RootNamespace>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="../AoC.Core/AoC.Core.csproj" />
+  </ItemGroup>
+
 </Project>
