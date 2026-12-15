@@ -4,4 +4,5 @@
   </Folder>
   <Project Path="AoC.Core/AoC.Core.csproj" />
   <Project Path="Day01/Day01.csproj" />
+  <Project Path="Day02/Day02.csproj" />
 </Solution>
