@@ -52,6 +52,45 @@ after `--` is passed to the app, not to `dotnet run`.
 - **Commits:** conventional commit style (`feat:`, `fix:`, `docs:`, `chore:`), one
   logical change per commit.
 
+## Comparing solutions
+
+Every day has a `--bench` option — and a matching debug profile
+("Day01 (bench)") next to the real/sample profiles. Without any wiring it
+times the current `Part1`/`Part2` as a baseline. To pit named alternative
+implementations against each other, add the alternative as another static
+method in the day's `Program.cs` and wire `Runner.Compare` into `Main`:
+
+```csharp
+public static void Main(string[] args)
+{
+    if (args.Contains("--bench"))
+    {
+        // One entry per implementation; call Compare once per part to compare.
+        Runner.Compare(args, "Part 1", ("current", Part1), ("alternative", Part1Alt));
+        return;
+    }
+
+    Runner.Run(args, Part1, Part2);
+}
+```
+
+Then run it like any other day (arguments after `--`):
+
+```powershell
+dotnet run --project Day01 -- --bench            # real input
+dotnet run --project Day01 -- --bench --sample   # example input
+dotnet run --project Day01 -- --bench --runs 10  # timed rounds per variant (default 5)
+```
+
+`Runner.Compare` (in `AoC.Core`) warms up every variant, then runs interleaved
+timed rounds and prints median/min/mean time auto-scaled to the best unit
+(ns, µs, ms, s — plus timer cycles for the median), average allocation, and
+the result per variant; variants that
+disagree on the result are flagged. The day
+template stays a thin stub: the baseline path needs no wiring, only variant
+comparison does. Timings close to timer resolution (very fast parts) are
+noise; prefer the median over single runs.
+
 ## Hard rules
 
 - **Never solve the puzzles.** Do not implement puzzle logic and do not fetch or read

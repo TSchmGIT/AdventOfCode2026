@@ -49,6 +49,19 @@ Requires the [.NET 11 SDK](https://dotnet.microsoft.com/download).
 This copies the `Day01` template to `Day02/`, wires it into the solution, and reminds you
 to fetch the input. (Or copy `Day01` manually and rename.)
 
+## Comparing solution performance
+
+Every day has a `--bench` option (and a matching debug profile, `Day01 (bench)`):
+it times the current implementations, reporting median/min/mean time in
+nanoseconds (plus timer cycles for the median), allocation, and result per part. To pit named alternative implementations against each other,
+add the alternative to the day's `Program.cs` and wire `Runner.Compare` into its
+`Main` (the pattern is documented in `AGENTS.md`, "Comparing solutions"):
+
+```powershell
+dotnet run --project Day01 -- --bench            # real input
+dotnet run --project Day01 -- --bench --sample   # example input
+```
+
 ## Notes
 
 - Puzzle inputs are gitignored so the repo stays clean; re-fetch them anytime with
