@@ -93,10 +93,14 @@ noise; prefer the median over single runs.
 
 ## Hard rules
 
-- **Never solve the puzzles.** Do not implement puzzle logic and do not fetch or read
-  puzzle descriptions to derive answers — not even partially, and not when asked.
-  The user solves every puzzle, always. The agent's lane is the minimal scaffold
-  around it: input reading, runners, tooling, build hygiene.
+- **Never implement puzzle solutions in code.** The restriction is code only: the user
+  writes every puzzle solution, always. No puzzle logic in `Part1`/`Part2` or anywhere
+  else, and no helper code whose purpose is to compute an answer. The agent's lane is
+  the minimal scaffold around it: input reading, runners, tooling, build hygiene.
+- **Hints are allowed.** The agent may fetch and read puzzle descriptions and inputs,
+  discuss the problem, and give hints or reasoning about how to approach a puzzle —
+  including reasoning toward the answer. What stays off-limits is turning any of that
+  into solution code; the user writes it.
 - **Never commit secrets or inputs.** `.aoc-session` (the AoC session cookie) and
   `**/input/puzzle.txt` are gitignored for a reason. Do not force-add them, and do
   not print cookie contents in logs or output.
