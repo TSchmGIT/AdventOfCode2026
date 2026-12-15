@@ -1,0 +1,29 @@
+# EditorConfig — https://editorconfig.org
+root = true
+
+[*]
+charset = utf-8
+end_of_line = crlf
+insert_final_newline = true
+indent_style = space
+indent_size = 4
+trim_trailing_whitespace = true
+
+[*.{xml,props,targets,slnx,csproj}]
+indent_size = 2
+
+[*.{json,yml,yaml,md}]
+indent_size = 2
+
+[*.ps1]
+indent_size = 4
+
+[*.cs]
+# Naming rule violations are reported as IDE1006 — ignore them entirely.
+dotnet_diagnostic.IDE1006.severity = none
+
+# Silence any configured naming style rules so they never produce violations.
+dotnet_naming_rule.*.severity = silent
+
+# Keep the rest of the C# style neutral; only naming is suppressed.
+dotnet_sort_system_directives_first = true
