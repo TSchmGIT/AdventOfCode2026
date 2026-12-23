@@ -54,7 +54,9 @@ to fetch the input. (Or copy `Day01` manually and rename.)
 Every day has a `--bench` option (and a matching debug profile, `Day01 (bench)`):
 it times the current implementations, reporting median/min/mean time in
 nanoseconds (plus timer cycles for the median), allocation, and result per part. To pit named alternative implementations against each other,
-add the alternative to the day's `Program.cs` and wire `Runner.Compare` into its
+add each implementation to the day's project as a `BenchVariant<T>` class —
+a `Prepare` method for data preparation (untimed) and a `Run` method for the
+timed action — and wire `Runner.Compare` into its
 `Main` (the pattern is documented in `AGENTS.md`, "Comparing solutions"):
 
 ```powershell

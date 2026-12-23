@@ -56,23 +56,52 @@ after `--` is passed to the app, not to `dotnet run`.
 
 Every day has a `--bench` option — and a matching debug profile
 ("Day01 (bench)") next to the real/sample profiles. Without any wiring it
-times the current `Part1`/`Part2` as a baseline. To pit named alternative
-implementations against each other, add the alternative as another static
-method in the day's `Program.cs` and wire `Runner.Compare` into `Main`:
+times the current `Part1`/`Part2` as a baseline; a part is a monolith taking
+the raw string, so that baseline includes parsing. To pit named alternative
+implementations against each other, give each implementation its own class
+deriving from `BenchVariant<T>` (in the day's project, e.g. next to
+`Program.cs`) and wire `Runner.Compare` into `Main`:
 
 ```csharp
 public static void Main(string[] args)
 {
     if (args.Contains("--bench"))
     {
-        // One entry per implementation; call Compare once per part to compare.
-        Runner.Compare(args, "Part 1", ("current", Part1), ("alternative", Part1Alt));
+        // One instance per implementation; call Compare once per part to compare.
+        Runner.Compare(args, "Part 1", new Current(), new Alternative());
         return;
     }
 
     Runner.Run(args, Part1, Part2);
 }
 ```
+
+Each variant class splits its work in two, and neither method takes a
+parameter — the framework cannot know the data format a part needs — so the
+prepared data lives in fields:
+
+- `Prepare()` turns the raw `Input` string into whatever the implementation
+  works on (split/parse/build structures). It is never timed: it runs
+  untimed once before the warmup and again before every timed round, so
+  string input processing stays out of the numbers.
+- `Run()` performs the action on the prepared data and returns the result.
+  Only `Run` is timed, and only `Run`'s allocations are counted.
+
+```csharp
+sealed class Current : BenchVariant<long>
+{
+    long[] numbers = [];
+
+    // String input processing lives here - untimed.
+    public override void Prepare() => numbers = Input.Split('\n').Select(long.Parse).ToArray();
+
+    // The timed action - no parameters, works on the prepared data.
+    public override long Run() => numbers.Length;
+}
+```
+
+A variant's `Name` defaults to its type name; override it for a shorter
+label.
 
 Then run it like any other day (arguments after `--`):
 
@@ -82,9 +111,12 @@ dotnet run --project Day01 -- --bench --sample   # example input
 dotnet run --project Day01 -- --bench --runs 10  # timed rounds per variant (default 5)
 ```
 
-`Runner.Compare` (in `AoC.Core`) warms up every variant, then runs interleaved
-timed rounds and prints median/min/mean time auto-scaled to the best unit
-(ns, µs, ms, s — plus timer cycles for the median), average allocation, and
+`Runner.Compare` (in `AoC.Core`) warms up every variant untimed
+(`Prepare` + `Run`, which records the expected result), then runs interleaved
+timed rounds measuring `Run` only - `Prepare` re-runs untimed before each
+round, so every timed run starts from freshly prepared data - and prints
+median/min/mean time auto-scaled to the best unit (ns, µs, ms, s — plus
+timer cycles for the median), average allocation of the timed action, and
 the result per variant; variants that
 disagree on the result are flagged. The day
 template stays a thin stub: the baseline path needs no wiring, only variant

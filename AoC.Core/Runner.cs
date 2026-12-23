@@ -4,7 +4,8 @@ namespace AdventOfCode.Core;
 /// Wires a day's <c>Part1</c>/<c>Part2</c> stubs to input reading and console
 /// output. Days call <see cref="Run"/> from their one-line <c>Main</c>.
 /// <see cref="Compare"/> (in <c>Benchmarking.cs</c>) additionally times
-/// alternative implementations of a solved part.
+/// alternative implementations of a solved part - each variant's data
+/// preparation runs untimed, only its action is measured.
 /// </summary>
 public static partial class Runner
 {
@@ -20,8 +21,10 @@ public static partial class Runner
         {
             // Baseline timing of the day's current implementations; days that
             // pit named variants against each other wire Compare into Main.
-            Compare(args, "Part 1", ("current", part1));
-            Compare(args, "Part 2", ("current", part2));
+            // The delegates are wrapped as variants, so the baseline still
+            // measures the part as written (parsing included).
+            Compare(args, "Part 1", new DelegateVariant<T1>("current", part1));
+            Compare(args, "Part 2", new DelegateVariant<T2>("current", part2));
             return;
         }
 
