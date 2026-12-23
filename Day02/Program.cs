@@ -1,6 +1,4 @@
 using AdventOfCode.Core;
-using System.Collections;
-using System.Runtime.CompilerServices;
 
 // --- Day 2: <title> ---
 // https://adventofcode.com/2026/day/2
