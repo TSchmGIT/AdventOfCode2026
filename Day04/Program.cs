@@ -1,5 +1,4 @@
 using AdventOfCode.Core;
-using System.Linq;
 
 // --- Day 4: <title> ---
 // https://adventofcode.com/2026/day/4
@@ -32,43 +31,62 @@ internal static class Program
         int sum = 0;
 
         foreach (string line in lines)
-        {
-            // Iterate possible candidates
-            bool sequenceFound = true;
-
-            SortedDictionary<char, int> charIndexDict = [];
-
-            for (int i = 0; i < line.Length; ++i)
-                if (line[i] != '?')
-                    charIndexDict.TryAdd(line[i], i);
-
-            List<(char character, int idx)> sortedCharIndex = [.. charIndexDict.OrderBy(kv => kv.Value).Select(kv => (kv.Key, kv.Value))];
-
-            // Minimum number is always at least the amount of unique characters
-            int minLength = sortedCharIndex.Count;
-
-            for (int i = 0; i < sortedCharIndex.Count; ++i)
-            {
-                (char currentChar, int currentIdx) = sortedCharIndex[i];
-
-                for (int j = i + 1; j < sortedCharIndex.Count; ++j)
-                {
-                    (char otherChar, int otherIdx) = sortedCharIndex[j];
-
-                    int deltaIdx = otherIdx - currentIdx;
-
-                    // Find first number that is not divisble by the distance
-                    int k = 2;
-                    while (deltaIdx % k++ == 0)
-                        minLength = Math.Max(k, minLength);
-                }
-            }
-
-            sum += minLength;
-        }
+            sum += SolveForMinLength(line);
 
         return sum;
     }
 
-    public static long Part2(string input) => throw new NotImplementedException();
+    public static long Part2(string input)
+    {
+        input = input.Replace("\r", "");
+        string line = input.Replace("\n", "");
+
+        return SolveForMinLength(line);
+    }
+
+    private static int SolveForMinLength(string line)
+    {
+        int sum = 0;
+
+        // Iterate possible candidates
+        List<(int, char)> charIndexList = [];
+
+        for (int i = 0; i < line.Length; ++i)
+        {
+            char c = line[i];
+            if (c == '?')
+                continue;
+
+            charIndexList.Add((i, c));
+        }
+
+        // Minimum number is always at least the amount of unique characters
+        int minLength = Math.Max(1, charIndexList.DistinctBy(x => x.Item2).Count());
+
+        HashSet<int> distances = [];
+
+        for (int i = 0; i < charIndexList.Count; ++i)
+        {
+            (int currentIdx, char currentChar) = charIndexList[i];
+
+            for (int j = i + 1; j < charIndexList.Count; ++j)
+            {
+                (int otherIdx, char otherChar) = charIndexList[j];
+
+                int deltaIdx = otherIdx - currentIdx;
+                if (currentChar != otherChar)
+                    distances.Add(deltaIdx);
+            }
+        }
+
+        while (distances.Any(d => d % minLength == 0) && minLength < line.Length)
+            minLength++;
+
+        sum += minLength;
+#if DEBUG
+        //Console.WriteLine($"{line} -> {minLength}");
+#endif
+
+        return sum;
+    }
 }

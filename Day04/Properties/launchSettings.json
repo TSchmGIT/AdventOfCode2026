@@ -9,7 +9,7 @@
     },
     "Day04 (bench)": {
       "commandName": "Project",
-      "commandLineArgs": "--bench --runs 1000"
+      "commandLineArgs": "--bench --runs 100"
     }
   },
   "$schema": "http://json.schemastore.org/launchsettings.json"
