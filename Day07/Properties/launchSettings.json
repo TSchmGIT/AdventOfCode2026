@@ -1,0 +1,16 @@
+{
+  "profiles": {
+    "Day07": {
+      "commandName": "Project"
+    },
+    "Day07 (sample)": {
+      "commandName": "Project",
+      "commandLineArgs": "--sample"
+    },
+    "Day07 (bench)": {
+      "commandName": "Project",
+      "commandLineArgs": "--bench --runs 1000"
+    }
+  },
+  "$schema": "http://json.schemastore.org/launchsettings.json"
+}
